@@ -1,0 +1,58 @@
+name: AI Workflow Check
+
+# main 브랜치에 push될 때만 이 워크플로우를 실행합니다.
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  check-project:
+    # GitHub에서 제공하는 최신 Ubuntu 환경에서 작업을 실행합니다.
+    runs-on: ubuntu-latest
+
+    steps:
+      # 저장소의 현재 코드를 러너 환경으로 가져옵니다.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 워크플로우가 시작되었을 때 안내 문구를 출력합니다.
+      - name: Print start messages
+        run: |
+          echo "코드 수정이 일어났습니다."
+          echo "AI Workflow 자동화가 실행되었습니다."
+
+      # 현재 프로젝트에 어떤 파일이 있는지 로그로 확인합니다.
+      - name: List project files
+        run: ls -la
+
+      # 프로젝트에 꼭 있어야 하는 파일이 모두 존재하는지 검사합니다.
+      - name: Check required files
+        shell: bash
+        run: |
+          required_files=(
+            "index.html"
+            "script.js"
+            "style.css"
+            "README.md"
+          )
+
+          missing=0
+
+          for file in "${required_files[@]}"; do
+            if [ -f "$file" ]; then
+              echo "FOUND: $file"
+            else
+              echo "MISSING: $file"
+              missing=1
+            fi
+          done
+
+          if [ "$missing" -ne 0 ]; then
+            echo "필수 파일이 누락되어 워크플로우를 실패 처리합니다."
+            exit 1
+          fi
+
+      # 모든 검사가 끝났을 때 완료 문구를 출력합니다.
+      - name: Print completion message
+        run: echo "자동 검사 완료"
