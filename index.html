@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 앱 개발 실습</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">AI Workshop</p>
+      <h1>AI 앱 개발 실습</h1>
+      <p class="lead">이름을 입력하고 간단한 환영 메시지를 확인하는 연습용 페이지입니다.</p>
+    </header>
+
+    <hr class="divider">
+
+    <section class="panel">
+      <p class="guide">아래에 이름을 입력한 뒤 실습 시작 버튼을 눌러 보세요.</p>
+
+      <form class="input-form" id="welcomeForm">
+        <label class="field-label" for="nameInput">이름</label>
+
+        <div class="field-row">
+          <input
+            type="text"
+            id="nameInput"
+            placeholder="이름을 입력하세요"
+          >
+          <button type="submit" id="startButton">실습 시작</button>
+        </div>
+      </form>
+
+      <div id="messageArea" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-header">
+        <h2>실행 방법</h2>
+        <p>이 프로젝트는 정적 웹 페이지와 Streamlit 예제를 함께 포함하고 있습니다.</p>
+      </div>
+
+      <ol class="run-list">
+        <li>정적 페이지 실행: <code>npm start</code></li>
+        <li>브라우저에서 <code>http://localhost:8000</code> 열기</li>
+        <li>Streamlit 예제 실행: <code>streamlit run app.py</code></li>
+      </ol>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

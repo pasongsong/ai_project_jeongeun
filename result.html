@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>환자 혈압 데이터 테이블</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe6;
+      --panel: #fffdf8;
+      --text: #1f2933;
+      --muted: #52606d;
+      --line: #d9cbb8;
+      --accent: #b85c38;
+      --accent-soft: #f5dfd3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(184, 92, 56, 0.14), transparent 30%),
+        linear-gradient(180deg, #f7f1e8 0%, #f1e7da 100%);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid rgba(184, 92, 56, 0.18);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(31, 41, 51, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 24px 0 32px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .table-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(31, 41, 51, 0.08);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+    }
+
+    thead {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    th,
+    td {
+      padding: 16px 18px;
+      text-align: left;
+      border-bottom: 1px solid #eadfce;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--accent-soft);
+    }
+
+    tbody tr:hover {
+      background: #fbeadf;
+    }
+
+    .empty {
+      padding: 24px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>환자 혈압 데이터 테이블</h1>
+      <p class="description">결측치가 없는 정상 데이터만 표시합니다.</p>
+    </section>
+
+    <section class="stats" aria-label="데이터 요약">
+      <article class="stat-card">
+        <span class="stat-label">전체 데이터 수</span>
+        <strong class="stat-value">20</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">제외된 데이터 수</span>
+        <strong class="stat-value">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">정상 데이터 수</span>
+        <strong class="stat-value">20</strong>
+      </article>
+    </section>
+
+    <section class="table-panel" aria-label="정상 데이터 테이블">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">이름</th>
+              <th scope="col">나이</th>
+              <th scope="col">혈압</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr><td>P1</td><td>25</td><td>120</td></tr>
+          <tr><td>P2</td><td>30</td><td>135</td></tr>
+          <tr><td>P3</td><td>45</td><td>142</td></tr>
+          <tr><td>P4</td><td>50</td><td>150</td></tr>
+          <tr><td>P5</td><td>28</td><td>125</td></tr>
+          <tr><td>P6</td><td>33</td><td>138</td></tr>
+          <tr><td>P7</td><td>41</td><td>145</td></tr>
+          <tr><td>P8</td><td>36</td><td>132</td></tr>
+          <tr><td>P9</td><td>29</td><td>128</td></tr>
+          <tr><td>P10</td><td>55</td><td>155</td></tr>
+          <tr><td>P11</td><td>48</td><td>149</td></tr>
+          <tr><td>P12</td><td>60</td><td>160</td></tr>
+          <tr><td>P13</td><td>22</td><td>118</td></tr>
+          <tr><td>P14</td><td>39</td><td>140</td></tr>
+          <tr><td>P15</td><td>44</td><td>143</td></tr>
+          <tr><td>P16</td><td>27</td><td>126</td></tr>
+          <tr><td>P17</td><td>31</td><td>137</td></tr>
+          <tr><td>P18</td><td>52</td><td>152</td></tr>
+          <tr><td>P19</td><td>47</td><td>146</td></tr>
+          <tr><td>P20</td><td>35</td><td>130</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
